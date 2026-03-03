@@ -1,0 +1,31 @@
+:root {
+  /* Brand Colors */
+  --dank-color-primary: #4a4df0;
+  --dank-color-primary-hover: #4f46e5;
+  --dank-color-primary-active: #4338ca;
+
+  --dank-color-secondary: #7e4af8;
+  --dank-color-secondary-hover: #7c3aed;
+  --dank-color-secondary-active: #6d28d9;
+
+  /* Semantic Colors */
+  --dank-color-success: #10b981;
+  --dank-color-success-light: #d1fae5;
+  --dank-color-error: #ef4444;
+  --dank-color-error-light: #fee2e2;
+  --dank-color-warning: #f59e0b;
+  --dank-color-info: #3b82f6;
+
+  /* Neutral Colors */
+  --dank-color-text: #1f2937;
+  --dank-color-text-secondary: #6b7280;
+  --dank-color-text-disabled: #9ca3af;
+  --dank-color-text-inverse: #ffffff;
+
+  --dank-color-surface: #ffffff;
+  --dank-color-surface-secondary: #f9fafb;
+  --dank-color-surface-tertiary: #f3f4f6;
+  --dank-color-border: #e5e7eb;
+  --dank-color-border-focus: #3b82f6;
+  --dank-color-border-error: #ef4444;
+}

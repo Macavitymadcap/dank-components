@@ -1,0 +1,22 @@
+:root {
+  /* Spacing Scale */
+  --dank-space-xs: 0.25rem; /* 4px */
+  --dank-space-sm: 0.5rem; /* 8px */
+  --dank-space-md: 1rem; /* 16px */
+  --dank-space-lg: 1.5rem; /* 24px */
+  --dank-space-xl: 2rem; /* 32px */
+  --dank-space-2xl: 3rem; /* 48px */
+  --dank-space-3xl: 4rem; /* 64px */
+
+  /* Component Spacing */
+  --dank-padding-input: var(--dank-space-sm) var(--dank-space-md);
+  --dank-padding-button: var(--dank-space-sm) var(--dank-space-lg);
+  --dank-padding-card: var(--dank-space-lg);
+  --dank-padding-form: var(--dank-space-xl);
+
+  /* Gap Utilities */
+  --dank-gap-xs: var(--dank-space-xs);
+  --dank-gap-sm: var(--dank-space-sm);
+  --dank-gap-md: var(--dank-space-md);
+  --dank-gap-lg: var(--dank-space-lg);
+}

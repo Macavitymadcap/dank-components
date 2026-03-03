@@ -1,0 +1,29 @@
+:root {
+  /* Font Families */
+  --dank-font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --dank-font-family-mono: 'SF Mono', Monaco, 'Cascadia Code', 'Courier New', monospace;
+
+  /* Font Sizes */
+  --dank-font-size-xs: 0.75rem; /* 12px */
+  --dank-font-size-sm: 0.875rem; /* 14px */
+  --dank-font-size-md: 1rem; /* 16px */
+  --dank-font-size-lg: 1.125rem; /* 18px */
+  --dank-font-size-xl: 1.25rem; /* 20px */
+  --dank-font-size-2xl: 1.5rem; /* 24px */
+
+  /* Font Weights */
+  --dank-font-weight-normal: 400;
+  --dank-font-weight-medium: 500;
+  --dank-font-weight-semibold: 600;
+  --dank-font-weight-bold: 700;
+
+  /* Line Heights */
+  --dank-line-height-tight: 1.25;
+  --dank-line-height-normal: 1.5;
+  --dank-line-height-relaxed: 1.75;
+
+  /* Letter Spacing */
+  --dank-letter-spacing-tight: -0.025em;
+  --dank-letter-spacing-normal: 0;
+  --dank-letter-spacing-wide: 0.025em;
+}

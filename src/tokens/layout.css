@@ -1,0 +1,35 @@
+:root {
+  /* Border Radius */
+  --dank-radius-none: 0;
+  --dank-radius-sm: 0.25rem; /* 4px */
+  --dank-radius-md: 0.5rem; /* 8px */
+  --dank-radius-lg: 0.75rem; /* 12px */
+  --dank-radius-xl: 1rem; /* 16px */
+  --dank-radius-full: 9999px;
+
+  /* Border Width */
+  --dank-border-width-thin: 1px;
+  --dank-border-width-base: 1px;
+  --dank-border-width-thick: 2px;
+
+  /* Shadows */
+  --dank-shadow-none: none;
+  --dank-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --dank-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --dank-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --dank-shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+  /* Focus Ring */
+  --dank-focus-ring: 0 0 0 3px rgb(59 130 246 / 0.5);
+  --dank-focus-ring-error: 0 0 0 3px rgb(239 68 68 / 0.5);
+
+  /* Transitions */
+  --dank-transition-fast: 150ms ease;
+  --dank-transition-base: 200ms ease;
+  --dank-transition-slow: 300ms ease;
+
+  /* Z-Index */
+  --dank-z-dropdown: 1000;
+  --dank-z-modal: 2000;
+  --dank-z-tooltip: 3000;
+}
