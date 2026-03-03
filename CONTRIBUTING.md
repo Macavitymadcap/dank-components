@@ -1,329 +1,238 @@
-# Contributing to Dank Components
+# Dank Components
 
-Thank you for your interest in contributing to Dank Components! This guide will help you get started.
+A modern Web Components library built with Lit, following atomic design principles. Features a comprehensive design token system, full TypeScript support, and extensive testing infrastructure.
 
-## 🚀 Getting Started
+## 🎯 Features
+
+- **Web Components**: Framework-agnostic components using native Web Components API
+- **Lit Framework**: Efficient, declarative templating with reactive properties
+- **Atomic Design**: Organized component hierarchy (Atoms → Molecules → Organisms → Templates)
+- **Design Tokens**: Pure CSS custom properties for theming and customization
+- **TypeScript**: Full type safety and IntelliSense support
+- **Storybook**: Interactive component development and documentation
+- **Unit Testing**: Comprehensive test coverage with Web Test Runner
+- **Accessibility**: Built-in a11y testing and WCAG AA compliance
+  - ⚠️ Note: Automated tools may report false positives due to Shadow DOM encapsulation. See [ARCHITECTURE.md](./ARCHITECTURE.md#shadow-dom-and-accessibility---known-limitations-️) for details.
+- **Modern Tooling**: Bun runtime, Vite bundling, esbuild transpilation
+
+## 📦 Installation
+
+```bash
+npm install dank-components
+# or
+yarn add dank-components
+# or
+bun add dank-components
+```
+
+## 🚀 Quick Start
+
+### Import Components
+
+```typescript
+import 'dank-components';
+// or import specific components
+import 'dank-components/button';
+import 'dank-components/input';
+```
+
+### Import Design Tokens
+
+```css
+@import 'dank-components/tokens';
+```
+
+### Use in HTML
+
+```html
+<dank-button variant="primary" size="medium">
+  Click Me
+</dank-button>
+
+<dank-input 
+  placeholder="Enter your name"
+  type="text"
+  required
+></dank-input>
+```
+
+### Use in Lit/React/Vue/etc
+
+```typescript
+import { html } from 'lit';
+
+const template = html`
+  <dank-button 
+    variant="secondary"
+    @click=${handleClick}
+  >
+    Submit
+  </dank-button>
+`;
+```
+
+## 🎨 Theming
+
+Dank Components uses CSS custom properties for theming. Override tokens to customize:
+
+```css
+:root {
+  /* Brand Colors */
+  --dank-color-primary: #your-brand-color;
+  --dank-color-secondary: #your-secondary-color;
+  
+  /* Typography */
+  --dank-font-family: 'Your Font', sans-serif;
+  --dank-font-size-md: 1rem;
+  
+  /* Spacing */
+  --dank-space-md: 1rem;
+  
+  /* Border Radius */
+  --dank-radius-md: 0.5rem;
+}
+```
+
+### Component-Level Customization
+
+```html
+<dank-button style="
+  --button-bg: #ec4899;
+  --button-bg-hover: #db2777;
+  --button-radius: 9999px;
+">
+  Custom Button
+</dank-button>
+```
+
+## 📚 Available Components
+
+### Atoms
+- **`<dank-button>`**: Customizable button with variants (primary, secondary, outline, ghost)
+- **`<dank-input>`**: Text input with validation states (error, disabled, readonly)
+
+### Coming Soon
+- Molecules: Field, Card
+- Organisms: Form
+- Templates: Login, Dashboard
+
+## 🛠️ Development
 
 ### Prerequisites
 
 - [Bun](https://bun.sh/) v1.3+ (or Node.js v20+)
-- Git
-- A code editor (VS Code recommended)
+- TypeScript 5.9+
 
 ### Setup
 
-1. **Fork and clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/dank-components.git
-   cd dank-components
-   ```
+```bash
+# Clone the repository
+git clone https://github.com/yourusername/dank-components.git
+cd dank-components
 
-2. **Install dependencies**
-   ```bash
-   bun install
-   ```
+# Install dependencies
+bun install
 
-3. **Install recommended VS Code extensions**
-   - Open the project in VS Code
-   - When prompted, install the recommended extensions
-   - Or manually install: Prettier, ESLint, Lit Plugin, Storybook
+# Start Storybook development server
+bun run dev
+```
 
-4. **Start Storybook**
-   ```bash
-   bun run dev
-   ```
-
-## 📋 Development Workflow
-
-### Before You Start
-
-1. Create a new branch for your feature/fix
-   ```bash
-   git checkout -b feature/my-new-component
-   ```
-
-2. Make sure all tests pass
-   ```bash
-   bun test
-   ```
-
-### Code Quality Standards
-
-We maintain high code quality through:
-- **TypeScript**: Strict type checking
-- **ESLint**: Code linting for consistency
-- **Prettier**: Automatic code formatting
-- **Tests**: 80%+ code coverage requirement
-
-### Commands
+### Available Scripts
 
 ```bash
 # Development
-bun run dev              # Start Storybook
+bun run dev              # Start Storybook on http://localhost:6006
 
 # Testing
-bun test                 # Run tests once
+bun run test             # Run unit tests once
 bun run test:watch       # Run tests in watch mode
-bun run test:coverage    # Run tests with coverage
+bun run test:coverage    # Run tests with coverage report
 
-# Linting
-bun run lint             # Check for linting errors
-bun run lint:fix         # Fix linting errors automatically
-
-# Formatting
-bun run format           # Format all files with Prettier
-bun run format:check     # Check if files are formatted
-
-# Type Checking
-bun run type-check       # Run TypeScript type checking
-
-# Validation (runs all checks)
-bun run validate         # Type check + lint + format check + tests
+# Building
+bun run build            # Build the library
+bun run build-storybook  # Build Storybook static site
+bun run preview          # Preview production build
 ```
 
-### Pre-Commit Checklist
+## 🧪 Testing
 
-Before committing, ensure:
+Components are tested with:
+- **Unit Tests**: Web Test Runner with Playwright
+- **Accessibility Tests**: axe-core integration via @open-wc/testing
+- **Interaction Tests**: Storybook play functions
+- **Coverage**: 80%+ threshold for statements, functions, and lines
 
-1. ✅ **Code is formatted**
-   ```bash
-   bun run format
-   ```
-
-2. ✅ **No linting errors**
-   ```bash
-   bun run lint:fix
-   ```
-
-3. ✅ **TypeScript compiles**
-   ```bash
-   bun run type-check
-   ```
-
-4. ✅ **All tests pass**
-   ```bash
-   bun test
-   ```
-
-5. ✅ **Or run everything at once**
-   ```bash
-   bun run validate
-   ```
-
-## 🏗️ Adding a New Component
-
-Follow the [Architecture Guide](./ARCHITECTURE.md) for detailed instructions. Quick summary:
-
-1. **Determine atomic level** (atom, molecule, or organism)
-
-2. **Create component directory**
-   ```bash
-   mkdir -p src/atoms/my-component
-   ```
-
-3. **Create required files**
-   - `my-component.ts` - Component implementation
-   - `my-component.test.ts` - Unit tests
-   - `my-component.stories.ts` - Storybook stories
-
-4. **Export from index**
-   Add export to `src/index.ts`
-
-5. **Run validation**
-   ```bash
-   bun run validate
-   ```
-
-## 📝 Code Style Guidelines
-
-### TypeScript
-
-```typescript
-// ✅ Good
-export class DankButton extends LitElement {
-  @property({ type: String, reflect: true })
-  variant: 'primary' | 'secondary' = 'primary';
-  
-  private _handleClick() {
-    // ...
-  }
-}
-
-// ❌ Bad
-export class DankButton extends LitElement {
-  @property()
-  variant: any = 'primary';  // Use specific types
-  
-  handleClick() {  // Use private prefix for internal methods
-    // ...
-  }
-}
+Run tests:
+```bash
+bun test
 ```
 
-### CSS
-
-```css
-/* ✅ Good - Use design tokens */
-:host {
-  --button-bg: var(--dank-color-primary);
-}
-
-button {
-  background: var(--button-bg);
-}
-
-/* ❌ Bad - Hardcoded values */
-button {
-  background: #6366f1;
-}
+View coverage report:
+```bash
+bun test:coverage
+open coverage/lcov-report/index.html
 ```
 
-### Lit Templates
+## 📖 Documentation
 
-```typescript
-// ✅ Good
-render() {
-  return html`
-    <button 
-      ?disabled=${this.disabled}
-      @click=${this._handleClick}
-    >
-      <slot></slot>
-    </button>
-  `;
-}
+- **Storybook**: Interactive component playground at `http://localhost:6006`
+- **API Docs**: Auto-generated from JSDoc comments
+- **Architecture Guide**: See [ARCHITECTURE.md](./ARCHITECTURE.md) for detailed component development guide
 
-// ❌ Bad
-render() {
-  return html`
-    <button 
-      disabled="${this.disabled}"
-      onclick="${this._handleClick}"
-    >
-      <slot></slot>
-    </button>
-  `;
-}
+## 🏗️ Project Structure
+
+```
+dank-components/
+├── src/
+│   ├── tokens/              # Design tokens (CSS)
+│   │   ├── colors.css
+│   │   ├── typography.css
+│   │   ├── spacing.css
+│   │   ├── layout.css
+│   │   └── index.css
+│   ├── atoms/               # Atomic components
+│   │   ├── button/
+│   │   │   ├── button.ts
+│   │   │   ├── button.test.ts
+│   │   │   └── button.stories.ts
+│   │   └── input/
+│   ├── molecules/           # Composite components
+│   ├── organisms/           # Complex components
+│   └── index.ts            # Main entry point
+├── .storybook/             # Storybook configuration
+├── coverage/               # Test coverage reports
+├── dist/                   # Built output
+└── web-test-runner.config.js
 ```
 
-## 🧪 Testing Guidelines
+## 🤝 Contributing
 
-### Required Tests
+We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md) for details.
 
-Every component must have tests for:
-- ✅ Default rendering
-- ✅ All properties and their updates
-- ✅ All variants/states
-- ✅ Event dispatching
-- ✅ Shadow parts
-- ✅ Accessibility (using `expect(el).to.be.accessible()`)
+### Quick Contribution Steps
 
-### Test Example
-
-```typescript
-describe('DankMyComponent', () => {
-  it('renders with default properties', async () => {
-    const el = await fixture<DankMyComponent>(html`
-      <dank-my-component>Content</dank-my-component>
-    `);
-
-    expect(el.variant).to.equal('primary');
-    await expect(el).to.be.accessible();
-  });
-});
-```
-
-### Coverage Requirements
-
-- **Statements**: 80% minimum
-- **Branches**: 75% minimum
-- **Functions**: 80% minimum
-- **Lines**: 80% minimum
-
-## 📚 Documentation
-
-### JSDoc Comments
-
-All public APIs must have JSDoc comments:
-
-```typescript
-/**
- * A brief description of the component.
- * 
- * @slot - Default slot description
- * @fires custom-event - Description of when it fires
- * @csspart button - The internal button element
- * @cssprop --button-bg - Background color
- */
-```
-
-### Storybook Stories
-
-Every component needs:
-- **Default story**: Basic usage
-- **Variant stories**: One per variant
-- **State stories**: Disabled, error, etc.
-- **All variants story**: Side-by-side comparison
-- **Custom styling story**: Example with CSS properties
-- **Interaction test**: Automated testing with `play` function
-
-## 🔍 Pull Request Process
-
-1. **Create a PR** with a clear title and description
-
-2. **PR Title Format**
-   ```
-   feat: add label atom component
-   fix: resolve focus issue in input
-   docs: update README with new examples
-   test: add missing tests for button
-   ```
-
-3. **PR Checklist**
-   - [ ] Code follows style guidelines
-   - [ ] All tests pass (`bun test`)
-   - [ ] Linting passes (`bun run lint`)
-   - [ ] Formatting is correct (`bun run format:check`)
-   - [ ] Type checking passes (`bun run type-check`)
-   - [ ] Documentation is updated (if needed)
-   - [ ] Storybook stories are included
-   - [ ] Tests achieve 80%+ coverage
-
-4. **Review Process**
-   - Maintainers will review your PR
-   - Address any feedback
-   - Once approved, your PR will be merged
-
-## 🐛 Reporting Bugs
-
-When reporting bugs, please include:
-
-1. **Description**: Clear description of the issue
-2. **Steps to reproduce**: How to recreate the bug
-3. **Expected behavior**: What should happen
-4. **Actual behavior**: What actually happens
-5. **Environment**: Browser, OS, Node/Bun version
-6. **Screenshots**: If applicable
-
-## 💡 Suggesting Features
-
-We love feature suggestions! Please:
-
-1. Check if the feature already exists or is planned
-2. Open an issue with the `feature` label
-3. Describe the feature and its use case
-4. Provide examples if possible
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-component`)
+3. Follow the [Architecture Guide](./ARCHITECTURE.md) for component development
+4. Add tests and stories
+5. Ensure all tests pass (`bun test`)
+6. Commit your changes (`git commit -m 'Add amazing component'`)
+7. Push to the branch (`git push origin feature/amazing-component`)
+8. Open a Pull Request
 
 ## 📄 License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+MIT © [Your Name]
 
-## 🙏 Thank You!
+## 🙏 Acknowledgments
 
-Your contributions make Dank Components better for everyone. Thank you for being part of the community!
+- Built with [Lit](https://lit.dev/)
+- Inspired by [Atomic Design](https://atomicdesign.bradfrost.com/)
+- Testing with [Web Test Runner](https://modern-web.dev/docs/test-runner/overview/)
+- Documentation with [Storybook](https://storybook.js.org/)
 
-## 📞 Need Help?
+## 📞 Support
 
-- 📖 Read the [Architecture Guide](./ARCHITECTURE.md)
-- 💬 Join our [Discord](https://discord.gg/yourdiscord)
 - 📧 Email: your.email@example.com
+- 💬 Discord: [Your Discord Server]
+- 🐛 Issues: [GitHub Issues](https://github.com/yourusername/dank-components/issues)

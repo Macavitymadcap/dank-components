@@ -11,7 +11,8 @@ A modern Web Components library built with Lit, following atomic design principl
 - **TypeScript**: Full type safety and IntelliSense support
 - **Storybook**: Interactive component development and documentation
 - **Unit Testing**: Comprehensive test coverage with Web Test Runner
-- **Accessibility**: Built-in a11y testing and WCAG compliance
+- **Accessibility**: Built-in a11y testing and WCAG AA compliance
+  - ⚠️ Note: Automated tools may report false positives due to Shadow DOM encapsulation. See [ARCHITECTURE.md](./ARCHITECTURE.md#shadow-dom-and-accessibility---known-limitations-️) for details.
 - **Modern Tooling**: Bun runtime, Vite bundling, esbuild transpilation
 
 ## 📦 Installation

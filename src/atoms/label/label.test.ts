@@ -5,12 +5,14 @@ import './label.js';
 describe('DankLabel', () => {
   describe('Rendering', () => {
     it('renders with default properties', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label>Username</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label>Username</dank-label>
+      `);
 
       expect(el.for).to.equal('');
       expect(el.required).to.be.false;
       expect(el.disabled).to.be.false;
-
+      
       const label = el.shadowRoot!.querySelector('label');
       expect(label).to.exist;
     });
@@ -27,7 +29,9 @@ describe('DankLabel', () => {
     });
 
     it('renders required indicator when required is true', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label required>Required Field</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label required>Required Field</dank-label>
+      `);
 
       const indicator = el.shadowRoot!.querySelector('.required-indicator');
       expect(indicator).to.exist;
@@ -35,7 +39,9 @@ describe('DankLabel', () => {
     });
 
     it('does not render required indicator when required is false', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label>Optional Field</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label>Optional Field</dank-label>
+      `);
 
       const indicator = el.shadowRoot!.querySelector('.required-indicator');
       expect(indicator).to.not.exist;
@@ -44,31 +50,39 @@ describe('DankLabel', () => {
 
   describe('Properties', () => {
     it('applies for attribute', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label for="test-input">Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label for="test-input">Label</dank-label>
+      `);
 
       expect(el.for).to.equal('test-input');
       expect(el.getAttribute('for')).to.equal('test-input');
-
+      
       const label = el.shadowRoot!.querySelector('label');
       expect(label?.getAttribute('for')).to.equal('test-input');
     });
 
     it('handles required property', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label required>Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label required>Label</dank-label>
+      `);
 
       expect(el.required).to.be.true;
       expect(el.hasAttribute('required')).to.be.true;
     });
 
     it('handles disabled property', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label disabled>Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label disabled>Label</dank-label>
+      `);
 
       expect(el.disabled).to.be.true;
       expect(el.hasAttribute('disabled')).to.be.true;
     });
 
     it('updates properties reactively', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label>Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label>Label</dank-label>
+      `);
 
       el.required = true;
       await elementUpdated(el);
@@ -79,7 +93,9 @@ describe('DankLabel', () => {
     });
 
     it('updates for attribute reactively', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label>Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label>Label</dank-label>
+      `);
 
       el.for = 'new-input';
       await elementUpdated(el);
@@ -92,18 +108,22 @@ describe('DankLabel', () => {
 
   describe('States', () => {
     it('applies disabled state', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label disabled>Disabled Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label disabled>Disabled Label</dank-label>
+      `);
 
       expect(el.disabled).to.be.true;
       expect(el.hasAttribute('disabled')).to.be.true;
     });
 
     it('can be both required and disabled', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label required disabled>Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label required disabled>Label</dank-label>
+      `);
 
       expect(el.required).to.be.true;
       expect(el.disabled).to.be.true;
-
+      
       const indicator = el.shadowRoot!.querySelector('.required-indicator');
       expect(indicator).to.exist;
     });
@@ -111,7 +131,9 @@ describe('DankLabel', () => {
 
   describe('Shadow Parts', () => {
     it('exposes label part', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label>Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label>Label</dank-label>
+      `);
 
       const part = el.shadowRoot!.querySelector('[part="label"]');
       expect(part).to.exist;
@@ -129,22 +151,29 @@ describe('DankLabel', () => {
     });
 
     it('is accessible when required', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label required>Required Field</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label required>Required Field</dank-label>
+      `);
 
       await expect(el).to.be.accessible();
     });
 
     it('is accessible when disabled', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label disabled>Disabled Label</dank-label> `);
+      const el = await fixture<DankLabel>(html`
+        <dank-label disabled>Disabled Label</dank-label>
+      `);
 
       await expect(el).to.be.accessible();
     });
 
-    it('has aria-label on required indicator', async () => {
-      const el = await fixture<DankLabel>(html` <dank-label required>Label</dank-label> `);
+    it('has title on required indicator', async () => {
+      const el = await fixture<DankLabel>(html`
+        <dank-label required>Label</dank-label>
+      `);
 
       const indicator = el.shadowRoot!.querySelector('.required-indicator');
-      expect(indicator?.getAttribute('aria-label')).to.equal('required');
+      expect(indicator?.getAttribute('title')).to.equal('required');
+      expect(indicator?.getAttribute('aria-hidden')).to.equal('true');
     });
   });
 });

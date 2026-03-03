@@ -136,7 +136,7 @@ export const CustomStyling: Story = {
       <div style="display: flex; flex-direction: column; gap: var(--dank-gap-sm);">
         <dank-label
           style="
-            --label-color: #8b5cf6;
+            --label-color: #6431db;
             --label-font-size: 1rem;
             --label-font-weight: 600;
           "
